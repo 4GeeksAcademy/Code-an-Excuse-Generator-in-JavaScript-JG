@@ -11,31 +11,41 @@ let action = ['ate', 'peed', 'crushed', 'broke', 'threw'];
 let what = ['my homework', 'my phone', 'the car', 'my report', 'my wallet'];
 let when = ['before the class', 'when I was sleeping', 'while I was exercising', 'during my lunch', 'while I was praying'];
 
-// Generar función para índice aleatorio
-function getRandomIndex(anyArray) {
-  return Math.floor(Math.random() * anyArray.length);
+
+///////////////////  Solución: //////////////////
+
+// 1. Generar función para índice aleatorio
+
+function getRandomElement(anyArray) {
+  let randomIndex = Math.floor(Math.random() * anyArray.length);
+  return anyArray[randomIndex];
 }
 
-function generateExcuse() {
-  let partsOfSentence = [who, action, what, when];
-  let excuse = "";
+// 2. Devolver elemento aleatorio de cualquier array
 
-  for (let i = 0; i < partsOfSentence.length; i++) {
-    let randomIndex = getRandomIndex(partsOfSentence[i]);
-    excuse += partsOfSentence[i][randomIndex] + " ";
-  }
+function generateExcuse (){
+  // a. Obtener parte aleatoria de cada array
+  let whoRandom = getRandomElement(who);
+  let actionRandom = getRandomElement(action);
+  let whatRandom = getRandomElement(what);
+  let whenRandom = getRandomElement(when);
 
-  return excuse.trim() + ".";
+  // b. Crear excusa completa
+
+  let excuse = `${whoRandom} ${actionRandom} ${whatRandom} ${whenRandom}.`
+  return excuse; 
 
 }
+  
+
 window.onload = function() {
-  //write your code here
-  // document.querySelector('#excuse').innerHTML = who[4] + ' ' + action [1] + ' ' + what [2] + ' ' +  when[3]
+  
   let excuseElement = document.getElementById("excuse");
-  excuse.innerHTML = generateExcuse();
-
-  document.getElementById('excuseBtn').addEventListener('click', () => {
   excuseElement.textContent = generateExcuse();
+
+  document.getElementById('excuse_btn').addEventListener('click', () => {
+  excuseElement.textContent = generateExcuse();
+
 });
 
 };
